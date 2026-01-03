@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Networks & Protocols - Exam Revision</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --accent: #f59e0b;
+            --bg: #f8fafc;
+            --text: #1e293b;
+            --code-bg: #1e1e1e;
+            --code-text: #d4d4d4;
+            --danger: #ef4444;
+            --success: #10b981;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--primary);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Container */
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+
+        /* Sections */
+        section {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--primary);
+        }
+
+        h2 {
+            color: var(--secondary);
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: var(--primary);
+            margin-top: 1.5rem;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        th, td {
+            border: 1px solid #e2e8f0;
+            padding: 0.75rem;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: var(--secondary);
+        }
+
+        /* Code Blocks */
+        pre {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            padding: 1rem;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+        }
+
+        code {
+            font-family: 'Consolas', 'Monaco', monospace;
+            color: #e11d48;
+            background: #ffe4e6;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre code {
+            color: inherit;
+            background: none;
+            padding: 0;
+        }
+
+        /* Exam Box */
+        .exam-box {
+            background-color: #fff7ed;
+            border: 1px solid #fed7aa;
+            border-left: 5px solid var(--accent);
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border-radius: 4px;
+        }
+
+        .exam-box h4 {
+            color: #9a3412;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .exam-tag {
+            background: var(--danger);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        /* Protocol Badge */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .badge-l2 { background: #dbeafe; color: #1e40af; }
+        .badge-l3 { background: #dcfce7; color: #166534; }
+        .badge-l4 { background: #fae8ff; color: #86198f; }
+        .badge-l7 { background: #ffedd5; color: #9a3412; }
+
+    </style>
+</head>
+<body>
+
+<nav>
+    <ul>
+        <li><a href="#lab4">Lab 04: Ethernet/ARP</a></li>
+        <li><a href="#lab5">Lab 05: ICMP</a></li>
+        <li><a href="#lab6">Lab 06: TCP/UDP</a></li>
+        <li><a href="#lab7">Lab 07: DNS</a></li>
+        <li><a href="#scapy">Scapy Cheat Sheet</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <header>
+        <h1>Networks & Protocols Revision</h1>
+        <div class="subtitle">Complete Summary for Labs 04, 05, 06, 07</div>
+    </header>
+
+    <section id="lab4">
+        <span class="badge badge-l2">Layer 2: Data Link</span>
+        <h2>Lab 04: Ethernet II & ARP</h2>
+        
+        <h3>Core Concepts</h3>
+        <ul>
+            <li><strong>Ethernet Frame:</strong> Preamble (Sync) &rarr; Dest MAC &rarr; Src MAC &rarr; EtherType &rarr; Payload &rarr; FCS (Check).</li>
+            <li><strong>MAC Address:</strong> 48-bit (6 bytes). First 24 bits = <strong>OUI</strong> (Manufacturer ID).</li>
+            <li><strong>Broadcast MAC:</strong> <code>FF:FF:FF:FF:FF:FF</code> (Sent to everyone).</li>
+            <li><strong>EtherType Values:</strong>
+                <ul>
+                    <li><code>0x0800</code>: IPv4</li>
+                    <li><code>0x0806</code>: ARP</li>
+                    <li><code>0x86DD</code>: IPv6</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>ARP (Address Resolution Protocol)</h3>
+        <p>Maps <strong>IP Addresses</strong> (Logical) to <strong>MAC Addresses</strong> (Physical).</p>
+        <table>
+            <tr>
+                <th>Step</th>
+                <th>Type</th>
+                <th>Details</th>
+            </tr>
+            <tr>
+                <td><strong>Request</strong></td>
+                <td>Broadcast</td>
+                <td>"Who has 192.168.1.1? Tell 192.168.1.100." (Dest: FF:FF:FF:FF:FF:FF)</td>
+            </tr>
+            <tr>
+                <td><strong>Reply</strong></td>
+                <td>Unicast</td>
+                <td>"192.168.1.1 is at AA:BB:CC:DD:EE:FF." (Sent directly to requester)</td>
+            </tr>
+        </table>
+
+        <div class="exam-box">
+            <h4><span class="exam-tag">Exam Question</span> Why clear the ARP cache?</h4>
+            <p><strong>Answer:</strong> Operating systems cache MAC addresses to reduce traffic. To observe the ARP Request/Reply process in Wireshark, you must force the OS to forget the mapping by running <code>netsh interface ip delete arpcache</code> (Windows) or <code>ip -s -s neigh flush all</code> (Linux).</p>
+        </div>
+
+        <div class="exam-box">
+            <h4><span class="exam-tag">Exam Question</span> How does a host know a frame is for it?</h4>
+            <p><strong>Answer:</strong> The network card (NIC) checks the <strong>Destination MAC</strong>. If it matches its own MAC <em>OR</em> if it is the Broadcast MAC (`FF:FF...`), it accepts the frame. Otherwise, it drops it.</p>
+        </div>
+    </section>
+
+    <section id="lab5">
+        <span class="badge badge-l3">Layer 3: Network</span>
+        <h2>Lab 05: ICMP (Ping & Traceroute)</h2>
+
+        <h3>Core Concepts</h3>
+        <p>Used for diagnostics and error reporting. Does <strong>not</strong> carry application data.</p>
+        
+        <h3>Key ICMP Types (Memorize These)</h3>
+        <table>
+            <tr>
+                <th>Type</th>
+                <th>Name</th>
+                <th>Usage</th>
+            </tr>
+            <tr>
+                <td><strong>8</strong></td>
+                <td>Echo Request</td>
+                <td>Sent by <code>ping</code>.</td>
+            </tr>
+            <tr>
+                <td><strong>0</strong></td>
+                <td>Echo Reply</td>
+                <td>Response to <code>ping</code>.</td>
+            </tr>
+            <tr>
+                <td><strong>3</strong></td>
+                <td>Dest Unreachable</td>
+                <td>Router cannot find the target (Code 0: Net, Code 1: Host, Code 3: Port).</td>
+            </tr>
+            <tr>
+                <td><strong>11</strong></td>
+                <td>Time Exceeded</td>
+                <td>TTL (Time To Live) hit 0. Used by <code>traceroute</code>.</td>
+            </tr>
+        </table>
+
+        <h3>Traceroute Logic</h3>
+        <p>Traceroute sends packets with increasing TTL values:</p>
+        <ol>
+            <li>Send packet with <strong>TTL=1</strong> &rarr; Router 1 drops it &rarr; Sends <strong>ICMP Type 11</strong>.</li>
+            <li>Send packet with <strong>TTL=2</strong> &rarr; Router 2 drops it &rarr; Sends <strong>ICMP Type 11</strong>.</li>
+            <li>Repeat until destination is reached.</li>
+        </ol>
+
+        <h3>Fragmentation</h3>
+        <ul>
+            <li><strong>MTU:</strong> Max Transmission Unit (usually 1500 bytes).</li>
+            <li><strong>MF Flag (More Fragments):</strong> 1 = More coming, 0 = Last fragment.</li>
+            <li><strong>DF Flag (Don't Fragment):</strong> If set and packet > MTU, router sends <strong>ICMP Type 3 Code 4</strong> (Frag Needed).</li>
+        </ul>
+
+        <div class="exam-box">
+            <h4><span class="exam-tag">Exam Question</span> What happens if I ping with DF set and size > MTU?</h4>
+            <p><strong>Answer:</strong> The packet will be dropped by the router because it is too large and you explicitly forbade fragmentation. You will receive an ICMP "Fragmentation Needed" error.</p>
+        </div>
+    </section>
+
+    <section id="lab6">
+        <span class="badge badge-l4">Layer 4: Transport</span>
+        <h2>Lab 06: TCP & UDP</h2>
+
+        <h3>UDP (User Datagram Protocol)</h3>
+        <ul>
+            <li><strong>Properties:</strong> Connectionless, Unreliable, Fast, No Ordering.</li>
+            <li><strong>Header:</strong> 8 Bytes (Src Port, Dst Port, Length, Checksum).</li>
+            <li><strong>Usage:</strong> Video streaming, DNS, VoIP.</li>
+            <li><strong>Scapy:</strong> <code>IP()/UDP(dport=123)/"Payload"</code></li>
+        </ul>
+
+        <h3>TCP (Transmission Control Protocol)</h3>
+        <ul>
+            <li><strong>Properties:</strong> Connection-oriented, Reliable, Ordered.</li>
+            <li><strong>Flags:</strong> SYN (Start), ACK (Confirm), FIN (End), RST (Reset), PSH (Push Data).</li>
+        </ul>
+
+        <h3>The 3-Way Handshake</h3>
+        <pre>
+1. Client -> Server: SYN (Seq=X)
+2. Server -> Client: SYN-ACK (Ack=X+1, Seq=Y)
+3. Client -> Server: ACK (Ack=Y+1)
+        </pre>
+
+        <div class="exam-box">
+            <h4><span class="exam-tag">Exam Question</span> UDP Scanner Behavior</h4>
+            <p>If you send a UDP packet to a closed port, the OS sends back an <strong>ICMP Port Unreachable (Type 3, Code 3)</strong>. If the port is open, you usually get no response (or an app-specific response).</p>
+        </div>
+
+        <div class="exam-box">
+            <h4><span class="exam-tag">Exam Question</span> TCP vs UDP Reliability</h4>
+            <p><strong>Question:</strong> Why use UDP for video calls?<br>
+            <strong>Answer:</strong> In live video, speed matters more than perfection. If a packet is lost, retransmitting it (TCP) would cause buffering/lag. UDP simply skips the dropped frame.</p>
+        </div>
+    </section>
+
+    <section id="lab7">
+        <span class="badge badge-l7">Layer 7: Application</span>
+        <h2>Lab 07: DNS (Domain Name System)</h2>
+
+        <h3>Core Concepts</h3>
+        <ul>
+            <li><strong>Port:</strong> UDP 53 (Standard), TCP 53 (Zone Transfers).</li>
+            <li><strong>Structure:</strong> Client &rarr; Local DNS &rarr; Root (.) &rarr; TLD (.com) &rarr; Authoritative.</li>
+        </ul>
+
+        <h3>Record Types</h3>
+        <table>
+            <tr>
+                <th>Type</th>
+                <th>Meaning</th>
+            </tr>
+            <tr>
+                <td><strong>A</strong></td>
+                <td>Hostname &rarr; IPv4 Address</td>
+            </tr>
+            <tr>
+                <td><strong>AAAA</strong></td>
+                <td>Hostname &rarr; IPv6 Address</td>
+            </tr>
+            <tr>
+                <td><strong>MX</strong></td>
+                <td>Mail Exchange (Email Server)</td>
+            </tr>
+            <tr>
+                <td><strong>NS</strong></td>
+                <td>Name Server (Authoritative Server)</td>
+            </tr>
+        </table>
+
+        <h3>DNS Spoofing</h3>
+        <p>Attackers race to reply with a fake IP before the real DNS server. To succeed, the attacker must match:</p>
+        <ol>
+            <li>Source Port</li>
+            <li><strong>Transaction ID</strong> (16-bit random number)</li>
+        </ol>
+
+        <div class="exam-box">
+            <h4><span class="exam-tag">Exam Question</span> What is Recursion Desired (RD)?</h4>
+            <p><strong>Answer:</strong> A flag in the DNS header (RD=1) where the client asks the server to "do the full lookup for me" rather than just telling the client where to go next.</p>
+        </div>
+    </section>
+
+    <section id="scapy">
+        <h2>🐍 Scapy Python Cheat Sheet</h2>
+        <p>Essential commands for the practical exam.</p>
+
+        <h3>1. Imports & Basic Send</h3>
+        <pre>
+from scapy.all import *
+
+# Send and do NOT wait for reply (Layer 3)
+send(IP(dst="1.1.1.1")/ICMP())
+
+# Send and wait for 1 reply (Layer 3)
+response = sr1(IP(dst="8.8.8.8")/ICMP(), timeout=2)
+
+# Send at Layer 2 (Ethernet)
+srp(Ether(dst="ff:ff:ff:ff:ff:ff")/ARP(pdst="192.168.1.1"))
+        </pre>
+
+        <h3>2. Building Packets</h3>
+        <pre>
+# ARP Request
+eth = Ether(dst="ff:ff:ff:ff:ff:ff")
+arp = ARP(pdst="192.168.1.1")
+packet = eth / arp
+
+# DNS Query
+ip = IP(dst="8.8.8.8")
+udp = UDP(dport=53)
+dns = DNS(rd=1, qd=DNSQR(qname="google.com", qtype="A"))
+packet = ip / udp / dns
+        </pre>
+
+        <h3>3. Sniffing</h3>
+        <pre>
+# Listen for 5 ICMP packets and show them
+sniff(filter="icmp", count=5, prn=lambda x: x.show())
+        </pre>
+
+        <div class="exam-box">
+            <h4><span class="exam-tag">Exam Tip</span> Layer Stacking</h4>
+            <p>Remember the order: <strong>Layer 2 / Layer 3 / Layer 4 / Payload</strong>.<br>
+            Example: <code>Ether() / IP() / TCP() / "Hello World"</code></p>
+        </div>
+    </section>
+
+    <footer style="text-align: center; margin-top: 3rem; color: #64748b; font-size: 0.9rem;">
+        <p>ISE Department - Networks and Protocols Revision 2025/2026</p>
+    </footer>
+</div>
+
+</body>
+</html>
